@@ -40,7 +40,7 @@ App da guilda **INSANOS** (WoW Forever) para Windows. Ele leva as raids marcadas
 1. No Discord da guilda, use `/vincular-app` e copie a chave (ela aparece só para você).
 2. Abra o app, confira a pasta do WoW Forever e cole a chave.
 3. O app fica perto do relógio. A cada 30 segundos (15 perto da hora da raid) ele pergunta ao bot quais raids você
-   lidera e deixa a lista pronta no addon. Entre no jogo ou clique em "Puxar do app" na aba Raid: a raid já aparece
+   lidera e deixa a lista pronta no addon. Entre no jogo ou clique em "Atualizar" na aba Raid: a raid já aparece
    carregada, e "Trocar raid" escolhe outra. Ninguém é convidado sozinho.
 
 Para desligar: `/desvincular-app` no Discord, e "Sair" no menu do ícone.

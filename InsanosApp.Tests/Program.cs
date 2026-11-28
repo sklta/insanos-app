@@ -40,8 +40,13 @@ try
     Ok(InboxFile.WriteIfChanged(inbox, [k1, k2], 100), "lista nova: escreve");
     Ok(InboxFile.ReadKeys(inbox).SequenceEqual([k1, k2]), "o que foi escrito se lê de volta");
     Ok(!File.Exists(inbox + ".tmp"), "não sobra arquivo temporário");
-    Ok(!InboxFile.WriteIfChanged(inbox, [k1, k2], 200), "mesma lista: não reescreve");
+    Ok(InboxFile.ReadSeen(inbox) == 100, "grava a hora da checagem (seen)");
+    Ok(!InboxFile.WriteIfChanged(inbox, [k1, k2], 130) && InboxFile.ReadSeen(inbox) == 100, "mesma lista em menos de 1 min: não reescreve");
+    Ok(!InboxFile.WriteIfChanged(inbox, [k1, k2], 200), "mesma lista: diz que não mudou");
     Ok(File.ReadAllText(inbox).Contains("at = 100,"), "a hora continua a da última mudança");
+    Ok(InboxFile.ReadSeen(inbox) == 200 && InboxFile.ReadKeys(inbox).SequenceEqual([k1, k2]), "mesma lista depois de 1 min: só atualiza a hora da checagem");
+    Ok(!InboxFile.WriteIfChanged(inbox, [k1, k2], 150) && InboxFile.ReadSeen(inbox) == 150, "relógio que voltou: regrava a checagem");
+    Ok(!File.Exists(inbox + ".tmp"), "não sobra arquivo temporário depois de regravar");
     Ok(InboxFile.WriteIfChanged(inbox, [k2], 300) && InboxFile.ReadKeys(inbox).SequenceEqual([k2]), "lista mudou: escreve de novo");
     Ok(InboxFile.WriteIfChanged(inbox, [], 400) && InboxFile.ReadKeys(inbox).Count == 0, "sem raids: deixa a caixa vazia");
 
@@ -81,6 +86,7 @@ try
     Ok(run.Message.Contains("Molten Core") && run.Message.Contains("12 inscritos"), "rodada: mensagem com a raid");
     var again = await InboxSync.RunAsync(Fake(HttpStatusCode.OK, json), settings, key, 600);
     Ok(again.Status == InboxStatus.Ok && !again.Wrote, "rodada repetida: não reescreve");
+    Ok(InboxFile.ReadSeen(inbox) == 600, "rodada repetida: o addon fica sabendo que o app checou");
     var bad = await InboxSync.RunAsync(Fake(HttpStatusCode.Unauthorized), settings, key, 700);
     Ok(bad.Status == InboxStatus.Unauthorized && bad.Message.Contains("/vincular-app"), "rodada com chave recusada avisa do /vincular-app");
     Ok(InboxFile.ReadKeys(inbox).SequenceEqual([k1]), "chave recusada não apaga a raid que já estava");

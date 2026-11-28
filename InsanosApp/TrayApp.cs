@@ -246,11 +246,11 @@ internal sealed class TrayApp : ApplicationContext
             if (changes.Count > 0)
             {
                 var text = string.Join("\n", changes.Take(3).Select(c => c.Describe()));
-                _icon.ShowBalloonTip(8000, "A raid mudou", text + "\nNo jogo: clique em Puxar do app na aba Raid.", ToolTipIcon.Info);
+                _icon.ShowBalloonTip(8000, "A raid mudou", text + "\nNo jogo: clique em Atualizar na aba Raid.", ToolTipIcon.Info);
             }
             else if (r.Wrote && r.First is not null && prev?.First?.Gid != r.First.Gid)
             {
-                _icon.ShowBalloonTip(8000, "Raid pronta no addon", r.First.Inst + " · " + r.First.Details() + "\nEntre no jogo ou clique em Puxar do app.", ToolTipIcon.Info);
+                _icon.ShowBalloonTip(8000, "Raid pronta no addon", r.First.Inst + " · " + r.First.Details() + "\nEntre no jogo ou clique em Atualizar na aba Raid.", ToolTipIcon.Info);
             }
             else if (manual && !_status.Visible)
             {
